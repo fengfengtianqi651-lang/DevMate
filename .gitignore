@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# 本地配置与密钥（绝不入库）
+.env
+
+# 运行/测试产生的残留
+logs/
+tmp/
+home/
+Users/
+large_tool_results/
+*.log
