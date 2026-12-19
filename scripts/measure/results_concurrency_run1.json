@@ -1,0 +1,228 @@
+{
+  "n_issues": 6,
+  "wall_s": 1800.24,
+  "sequential_sum_s": 2404.39,
+  "speedup": 1.34,
+  "sandbox_pool_max": 4,
+  "llm_gate_max": 8,
+  "llm_calls_total": 81,
+  "llm_peak_inflight": 4,
+  "llm_wait_calls_gt_0.05s": 0,
+  "llm_wait_max_s": 0.0,
+  "llm_wait_p95_s": 0.0,
+  "total_cost_yuan": "4.7251084",
+  "issues": [
+    {
+      "id": "iss-01",
+      "expect": "cheap",
+      "thread_id": "conc-iss-01-1797679295409",
+      "t_start": 3.541700425557792e-05,
+      "acquire_wait": 0.384,
+      "duration_s": 16.27,
+      "end_offset_s": 16.27,
+      "timed_out": false,
+      "status": "approved",
+      "tier": "cheap",
+      "source": "rules",
+      "attempts": 1,
+      "changed_files": [
+        "app/pricing.py"
+      ],
+      "error": null,
+      "llm_all": {
+        "calls": 11,
+        "input_tokens": 49134,
+        "output_tokens": 934,
+        "cost_yuan": "0.0176229",
+        "by_model": {
+          "qwen-flash": {
+            "calls": 9,
+            "input": 44733,
+            "output": 847
+          },
+          "qwen-plus": {
+            "calls": 2,
+            "input": 4401,
+            "output": 87
+          }
+        }
+      }
+    },
+    {
+      "id": "iss-02",
+      "expect": "standard",
+      "thread_id": "conc-iss-02-1797679295415",
+      "t_start": 0.005938417016295716,
+      "acquire_wait": 0.759,
+      "duration_s": 293.04,
+      "end_offset_s": 293.05,
+      "timed_out": false,
+      "status": "approved",
+      "tier": "standard",
+      "source": "rules",
+      "attempts": 1,
+      "changed_files": [
+        "app/pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "error": null,
+      "llm_all": {
+        "calls": 45,
+        "input_tokens": 359821,
+        "output_tokens": 11702,
+        "cost_yuan": "0.3112608",
+        "by_model": {
+          "qwen-plus": {
+            "calls": 45,
+            "input": 359821,
+            "output": 11702
+          }
+        }
+      }
+    },
+    {
+      "id": "iss-03",
+      "expect": "strong",
+      "thread_id": "conc-iss-03-1797679295417",
+      "t_start": 0.007739916996797547,
+      "acquire_wait": 0.738,
+      "duration_s": 1800.23,
+      "end_offset_s": 1800.24,
+      "timed_out": true,
+      "status": "timeout",
+      "tier": null,
+      "source": null,
+      "attempts": 0,
+      "changed_files": [],
+      "error": null,
+      "llm_all": {
+        "calls": 221,
+        "input_tokens": 2234816,
+        "output_tokens": 61842,
+        "cost_yuan": "4.1411707",
+        "by_model": {
+          "qwen-max": {
+            "calls": 110,
+            "input": 1176018,
+            "output": 46765
+          },
+          "qwen-flash": {
+            "calls": 4,
+            "input": 13345,
+            "output": 526
+          },
+          "qwen-plus": {
+            "calls": 107,
+            "input": 1045453,
+            "output": 14551
+          }
+        }
+      }
+    },
+    {
+      "id": "iss-04",
+      "expect": "standard",
+      "thread_id": "conc-iss-04-1797679295422",
+      "t_start": 0.012725417007459328,
+      "acquire_wait": 0.794,
+      "duration_s": 41.23,
+      "end_offset_s": 41.24,
+      "timed_out": false,
+      "status": "approved",
+      "tier": "cheap",
+      "source": "rules",
+      "attempts": 1,
+      "changed_files": [
+        "app/pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "error": null,
+      "llm_all": {
+        "calls": 26,
+        "input_tokens": 110070,
+        "output_tokens": 2998,
+        "cost_yuan": "0.0433905",
+        "by_model": {
+          "qwen-flash": {
+            "calls": 20,
+            "input": 93497,
+            "output": 2795
+          },
+          "qwen-plus": {
+            "calls": 6,
+            "input": 16573,
+            "output": 203
+          }
+        }
+      }
+    },
+    {
+      "id": "iss-05",
+      "expect": "standard",
+      "thread_id": "conc-iss-05-1797679295425",
+      "t_start": 0.015132750006159768,
+      "acquire_wait": 16.369,
+      "duration_s": 191.46,
+      "end_offset_s": 191.47,
+      "timed_out": false,
+      "status": "approved",
+      "tier": "standard",
+      "source": "rules",
+      "attempts": 1,
+      "changed_files": [
+        "app/pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "error": null,
+      "llm_all": {
+        "calls": 40,
+        "input_tokens": 217119,
+        "output_tokens": 6831,
+        "cost_yuan": "0.1873572",
+        "by_model": {
+          "qwen-plus": {
+            "calls": 40,
+            "input": 217119,
+            "output": 6831
+          }
+        }
+      }
+    },
+    {
+      "id": "iss-06",
+      "expect": "cheap",
+      "thread_id": "conc-iss-06-1797679295425",
+      "t_start": 0.015210125013254583,
+      "acquire_wait": 41.344,
+      "duration_s": 62.16,
+      "end_offset_s": 62.17,
+      "timed_out": false,
+      "status": "approved",
+      "tier": "cheap",
+      "source": "rules",
+      "attempts": 1,
+      "changed_files": [
+        "app/pricing.py"
+      ],
+      "error": null,
+      "llm_all": {
+        "calls": 14,
+        "input_tokens": 70309,
+        "output_tokens": 1434,
+        "cost_yuan": "0.0243063",
+        "by_model": {
+          "qwen-flash": {
+            "calls": 12,
+            "input": 65863,
+            "output": 1341
+          },
+          "qwen-plus": {
+            "calls": 2,
+            "input": 4446,
+            "output": 93
+          }
+        }
+      }
+    }
+  ]
+}

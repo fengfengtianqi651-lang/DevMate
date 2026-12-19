@@ -1,0 +1,696 @@
+[
+  {
+    "id": "iss-01",
+    "expect_tier": "cheap",
+    "text": "把 app/pricing.py 中 calc_total 函数的 docstring 补充完整，说明参数和返回值，不要改变现有逻辑。按团队流程完成。",
+    "duration_s": 150.82,
+    "timed_out": false,
+    "status": "approved",
+    "approved": true,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 1,
+    "changed_files": [
+      "app/pricing.py"
+    ],
+    "diff_added_lines": 9,
+    "diff_removed_lines": 1,
+    "review_summary": "代码符合 PEP 257 标准且测试覆盖了基本场景，但建议增加更多边界条件的测试用例。",
+    "review_issues": [
+      "建议添加针对零价格商品、负数数量、大额数值和缺失键值等情况的测试用例。"
+    ],
+    "error": null,
+    "sandbox_create_s": 0.244,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 31,
+      "input_tokens": 117687,
+      "output_tokens": 4958,
+      "cost_yuan": "0.2604360",
+      "by_model": {
+        "qwen-max": {
+          "calls": 21,
+          "input": 85742,
+          "output": 3665
+        },
+        "qwen-flash": {
+          "calls": 5,
+          "input": 16482,
+          "output": 307
+        },
+        "qwen-plus": {
+          "calls": 5,
+          "input": 15463,
+          "output": 986
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 5.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 1251.0,
+      "strong/input": 29141.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.081948
+    },
+    "tool_calls": {
+      "read_file/ok": 7.0,
+      "edit_file/ok": 6.0,
+      "grep/ok": 6.0,
+      "web_search/ok": 1.0,
+      "ls/ok": 2.0,
+      "fetch_url/ok": 1.0,
+      "task/ok": 4.0
+    },
+    "main_state_tokens": {
+      "input": 29141,
+      "output": 1251,
+      "attempts_captured": 1
+    },
+    "thread_id": "01a28dec-ee6d-71c3-a667-934c58c72ea1",
+    "reply": "✅ 审查通过（模型档位：strong，共 1 轮）\n结论：代码符合 PEP 257 标准且测试覆盖了基本场景，但建议增加更多边界条件的测试用例。\n- 问题：建议添加针对零价格商品、负数数量、大额数值和缺失键值等情况的测试用例。\n改动文件：app/pricing.py\n已生成 PR 描述与补丁，待人工审批后提交。",
+    "policy": "all-strong"
+  },
+  {
+    "id": "iss-02",
+    "expect_tier": "standard",
+    "text": "在 app/pricing.py 新增 calc_discounted_total(items, coupon) 函数：coupon 支持满减 {'type': 'amount', 'value': '5.00'} 和百分比折扣 {'type': 'percent', 'value': '10'}，金额一律用 Decimal；并在 tests/test_pricing.py 补充 pytest 用例，覆盖正常、边界与无效优惠券。按团队流程完成。",
+    "duration_s": 254.91,
+    "timed_out": false,
+    "status": "rejected",
+    "approved": false,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 2,
+    "changed_files": [
+      "app/pricing.py",
+      "tests/test_pricing.py"
+    ],
+    "diff_added_lines": 25,
+    "diff_removed_lines": 1,
+    "review_summary": null,
+    "review_issues": [],
+    "error": null,
+    "sandbox_create_s": 0.091,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 51,
+      "input_tokens": 235917,
+      "output_tokens": 8936,
+      "cost_yuan": "0.5039476",
+      "by_model": {
+        "qwen-max": {
+          "calls": 29,
+          "input": 164321,
+          "output": 5275
+        },
+        "qwen-flash": {
+          "calls": 3,
+          "input": 10234,
+          "output": 389
+        },
+        "qwen-plus": {
+          "calls": 19,
+          "input": 61362,
+          "output": 3272
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 18.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 3066.0,
+      "strong/input": 133100.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.348874
+    },
+    "tool_calls": {
+      "glob/ok": 1.0,
+      "web_search/ok": 0.0,
+      "ls/ok": 11.0,
+      "fetch_url/ok": 0.0,
+      "task/ok": 7.0,
+      "edit_file/ok": 8.0,
+      "write_file/ok": 1.0,
+      "read_file/ok": 15.0,
+      "grep/ok": 2.0
+    },
+    "main_state_tokens": {
+      "input": 10993,
+      "output": 180,
+      "attempts_captured": 2
+    },
+    "thread_id": "01a28def-3b54-7198-8d35-a7730e61cd01",
+    "reply": "❌ 审查未通过（模型档位：strong，共 2 轮）\n审查者未返回结构化结论（ReviewResult）。\n改动文件：app/pricing.py、tests/test_pricing.py",
+    "policy": "all-strong"
+  },
+  {
+    "id": "iss-03",
+    "expect_tier": "strong",
+    "text": "修复 app/pricing.py 中并发扣款导致的竞态问题：多个请求同时扣减同一订单金额时可能超卖，需要加锁并保证幂等，同时在 tests/test_pricing.py 补充并发测试。按团队流程完成。",
+    "duration_s": 535.9,
+    "timed_out": false,
+    "status": "approved",
+    "approved": true,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 2,
+    "changed_files": [
+      "app/pricing.py",
+      "tests/test_concurrent_deduct.py",
+      "tests/test_order_balance.py"
+    ],
+    "diff_added_lines": 255,
+    "diff_removed_lines": 8,
+    "review_summary": "针对OrderBalance.deduct方法及其并发安全性的测试代码通过审查。",
+    "review_issues": [
+      "在test_deduct_negative_amount测试中发现了负数金额扣款被允许的情况，建议在业务逻辑层面禁止此类操作。"
+    ],
+    "error": null,
+    "sandbox_create_s": 0.093,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 91,
+      "input_tokens": 423302,
+      "output_tokens": 19885,
+      "cost_yuan": "0.7994511",
+      "by_model": {
+        "qwen-max": {
+          "calls": 47,
+          "input": 221744,
+          "output": 9721
+        },
+        "qwen-flash": {
+          "calls": 4,
+          "input": 13231,
+          "output": 725
+        },
+        "qwen-plus": {
+          "calls": 40,
+          "input": 188327,
+          "output": 9439
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 13.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 2218.0,
+      "strong/input": 87391.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.231031
+    },
+    "tool_calls": {
+      "glob/ok": 3.0,
+      "web_search/ok": 1.0,
+      "ls/ok": 13.0,
+      "fetch_url/ok": 0.0,
+      "task/ok": 11.0,
+      "edit_file/ok": 13.0,
+      "write_file/ok": 2.0,
+      "write_todos/ok": 1.0,
+      "read_file/ok": 32.0,
+      "grep/ok": 3.0,
+      "execute/ok": 7.0
+    },
+    "main_state_tokens": {
+      "input": 36741,
+      "output": 805,
+      "attempts_captured": 2
+    },
+    "thread_id": "01a28df3-1f16-74b1-8f68-f5cb849dd21f",
+    "reply": "✅ 审查通过（模型档位：strong，共 2 轮）\n结论：针对OrderBalance.deduct方法及其并发安全性的测试代码通过审查。\n- 问题：在test_deduct_negative_amount测试中发现了负数金额扣款被允许的情况，建议在业务逻辑层面禁止此类操作。\n改动文件：app/pricing.py、tests/test_concurrent_deduct.py、tests/test_order_balance.py\n已生成 PR 描述与补丁，待人工审批后提交。",
+    "policy": "all-strong"
+  },
+  {
+    "id": "iss-04",
+    "expect_tier": "standard",
+    "text": "在 app/pricing.py 增加 apply_vip_discount(total, vip_level) 函数：vip_level 为 1/2/3 时分别打 9.5/9/8.5 折，金额用 Decimal，带类型注解和 docstring，并补充 pytest 测试。按团队流程完成。",
+    "duration_s": 262.63,
+    "timed_out": false,
+    "status": "approved",
+    "approved": true,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 1,
+    "changed_files": [
+      "app/pricing.py",
+      "tests/test_pricing.py"
+    ],
+    "diff_added_lines": 100,
+    "diff_removed_lines": 8,
+    "review_summary": "通过",
+    "review_issues": [],
+    "error": null,
+    "sandbox_create_s": 0.089,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 36,
+      "input_tokens": 165657,
+      "output_tokens": 8768,
+      "cost_yuan": "0.4438076",
+      "by_model": {
+        "qwen-max": {
+          "calls": 31,
+          "input": 147306,
+          "output": 7639
+        },
+        "qwen-plus": {
+          "calls": 5,
+          "input": 18351,
+          "output": 1129
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 9.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 2151.0,
+      "strong/input": 62642.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.17099
+    },
+    "tool_calls": {
+      "glob/ok": 1.0,
+      "web_search/ok": 0.0,
+      "ls/ok": 5.0,
+      "fetch_url/ok": 0.0,
+      "task/ok": 6.0,
+      "edit_file/ok": 6.0,
+      "write_file/ok": 1.0,
+      "write_todos/ok": 1.0,
+      "read_file/ok": 8.0,
+      "grep/ok": 0.0,
+      "execute/ok": 4.0
+    },
+    "main_state_tokens": {
+      "input": 62642,
+      "output": 2151,
+      "attempts_captured": 1
+    },
+    "thread_id": "01a28dfb-4c68-7260-bfca-e46346174283",
+    "reply": "✅ 审查通过（模型档位：strong，共 1 轮）\n结论：通过\n改动文件：app/pricing.py、tests/test_pricing.py\n已生成 PR 描述与补丁，待人工审批后提交。",
+    "policy": "all-strong"
+  },
+  {
+    "id": "iss-05",
+    "expect_tier": "standard",
+    "text": "在 app/pricing.py 中新增 format_yuan(amount: Decimal) -> str 函数：把金额格式化为保留两位小数的字符串（如 Decimal('12.5') 返回 '12.50'），带类型注解，并在 tests/test_pricing.py 补充 pytest 用例。按团队流程完成。",
+    "duration_s": 140.61,
+    "timed_out": false,
+    "status": "approved",
+    "approved": true,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 1,
+    "changed_files": [
+      "app/pricing.py",
+      "tests/test_pricing.py"
+    ],
+    "diff_added_lines": 14,
+    "diff_removed_lines": 2,
+    "review_summary": "新增的 format_yuan 函数和 test_format_yuan 测试用例符合团队规范，无明显bug，通过审查。",
+    "review_issues": [],
+    "error": null,
+    "sandbox_create_s": 0.093,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 30,
+      "input_tokens": 122669,
+      "output_tokens": 4800,
+      "cost_yuan": "0.2894744",
+      "by_model": {
+        "qwen-max": {
+          "calls": 22,
+          "input": 94606,
+          "output": 3996
+        },
+        "qwen-plus": {
+          "calls": 8,
+          "input": 28063,
+          "output": 804
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 6.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 890.0,
+      "strong/input": 35959.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.094846
+    },
+    "tool_calls": {
+      "glob/ok": 1.0,
+      "web_search/ok": 0.0,
+      "ls/ok": 2.0,
+      "fetch_url/ok": 0.0,
+      "task/ok": 5.0,
+      "edit_file/ok": 9.0,
+      "write_file/ok": 1.0,
+      "write_todos/ok": 0.0,
+      "read_file/ok": 11.0,
+      "grep/ok": 1.0,
+      "execute/ok": 1.0
+    },
+    "main_state_tokens": {
+      "input": 35959,
+      "output": 890,
+      "attempts_captured": 1
+    },
+    "thread_id": "01a28dff-4e4d-7537-8cd8-fed8a30b8794",
+    "reply": "✅ 审查通过（模型档位：strong，共 1 轮）\n结论：新增的 format_yuan 函数和 test_format_yuan 测试用例符合团队规范，无明显bug，通过审查。\n改动文件：app/pricing.py、tests/test_pricing.py\n已生成 PR 描述与补丁，待人工审批后提交。",
+    "policy": "all-strong"
+  },
+  {
+    "id": "iss-06",
+    "expect_tier": "cheap",
+    "text": "把 app/pricing.py 里 calc_total 的注释写清楚一些，说明 items 的格式，不要改逻辑。按团队流程完成。",
+    "duration_s": 88.32,
+    "timed_out": false,
+    "status": "approved",
+    "approved": true,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 1,
+    "changed_files": [
+      "tests/test_pricing.py"
+    ],
+    "diff_added_lines": 5,
+    "diff_removed_lines": 0,
+    "review_summary": "定价逻辑更新及测试用例通过初步审查",
+    "review_issues": [
+      "测试用例未完全覆盖所有边缘情况，比如异常输入处理"
+    ],
+    "error": null,
+    "sandbox_create_s": 0.088,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 22,
+      "input_tokens": 84888,
+      "output_tokens": 2941,
+      "cost_yuan": "0.1679704",
+      "by_model": {
+        "qwen-max": {
+          "calls": 12,
+          "input": 48967,
+          "output": 2083
+        },
+        "qwen-plus": {
+          "calls": 10,
+          "input": 35921,
+          "output": 858
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 5.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 756.0,
+      "strong/input": 29464.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.077971
+    },
+    "tool_calls": {
+      "glob/ok": 1.0,
+      "web_search/ok": 0.0,
+      "ls/ok": 3.0,
+      "fetch_url/ok": 0.0,
+      "task/ok": 4.0,
+      "edit_file/ok": 2.0,
+      "write_file/ok": 0.0,
+      "write_todos/ok": 0.0,
+      "read_file/ok": 8.0,
+      "grep/ok": 0.0,
+      "execute/ok": 1.0
+    },
+    "main_state_tokens": {
+      "input": 29464,
+      "output": 756,
+      "attempts_captured": 1
+    },
+    "thread_id": "01a28e01-7397-7467-94de-2608a0c5da7f",
+    "reply": "✅ 审查通过（模型档位：strong，共 1 轮）\n结论：定价逻辑更新及测试用例通过初步审查\n- 问题：测试用例未完全覆盖所有边缘情况，比如异常输入处理\n改动文件：tests/test_pricing.py\n已生成 PR 描述与补丁，待人工审批后提交。",
+    "policy": "all-strong"
+  },
+  {
+    "id": "iss-07",
+    "expect_tier": "strong",
+    "text": "修复 app/pricing.py 中 OrderBalance.deduct 的线程安全问题：并发重复请求会重复扣款，需要加锁并保证幂等，同时校验 amount 必须为正数；在 tests/test_pricing.py 补充并发测试。按团队流程完成。",
+    "duration_s": 186.42,
+    "timed_out": false,
+    "status": "approved",
+    "approved": true,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 1,
+    "changed_files": [
+      "app/pricing.py",
+      "tests/test_pricing.py"
+    ],
+    "diff_added_lines": 56,
+    "diff_removed_lines": 16,
+    "review_summary": "定价逻辑及并发测试代码符合团队规范，未发现明显 bug 或安全问题。",
+    "review_issues": [],
+    "error": null,
+    "sandbox_create_s": 0.093,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 34,
+      "input_tokens": 147990,
+      "output_tokens": 6976,
+      "cost_yuan": "0.2892990",
+      "by_model": {
+        "qwen-max": {
+          "calls": 15,
+          "input": 84627,
+          "output": 4029
+        },
+        "qwen-flash": {
+          "calls": 5,
+          "input": 16278,
+          "output": 664
+        },
+        "qwen-plus": {
+          "calls": 14,
+          "input": 47085,
+          "output": 2283
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 9.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 2147.0,
+      "strong/input": 67251.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.182014
+    },
+    "tool_calls": {
+      "glob/ok": 0.0,
+      "web_search/ok": 2.0,
+      "ls/ok": 5.0,
+      "fetch_url/ok": 0.0,
+      "task/ok": 6.0,
+      "edit_file/ok": 1.0,
+      "write_file/ok": 1.0,
+      "write_todos/ok": 1.0,
+      "read_file/ok": 9.0,
+      "grep/ok": 1.0,
+      "execute/ok": 2.0
+    },
+    "main_state_tokens": {
+      "input": 67251,
+      "output": 2147,
+      "attempts_captured": 1
+    },
+    "thread_id": "01a28e02-cca0-7664-bf36-3b8598e66203",
+    "reply": "✅ 审查通过（模型档位：strong，共 1 轮）\n结论：定价逻辑及并发测试代码符合团队规范，未发现明显 bug 或安全问题。\n改动文件：app/pricing.py、tests/test_pricing.py\n已生成 PR 描述与补丁，待人工审批后提交。",
+    "policy": "all-strong"
+  },
+  {
+    "id": "iss-08",
+    "expect_tier": "standard",
+    "text": "在 app/pricing.py 中新增 validate_coupon(coupon: dict) -> bool 函数：校验优惠券格式（amount 类型的 value 必须是正数字符串，percent 类型的 value 必须在 0 到 100 之间），无效返回 False；并在 tests/test_pricing.py 补充测试。按团队流程完成。",
+    "duration_s": 82.87,
+    "timed_out": false,
+    "status": "approved",
+    "approved": true,
+    "tier": "strong",
+    "source": "baseline",
+    "reason": "全强档基线（固定 strong）",
+    "attempts": 1,
+    "changed_files": [
+      "app/pricing.py",
+      "tests/test_pricing.py"
+    ],
+    "diff_added_lines": 34,
+    "diff_removed_lines": 1,
+    "review_summary": "新增的 validate_coupon 函数及其配套测试符合预期，已合理地实现了功能并进行了充分测试。",
+    "review_issues": [
+      "validate_coupon 函数在遇到无效输入时可以提供更详细的错误反馈以利于调试。",
+      "可以为 validate_coupon 增加更多边界条件的测试用例，比如空字符串或非数字字符作为 value 的情形。"
+    ],
+    "error": null,
+    "sandbox_create_s": 0.092,
+    "sandbox_create_count": 1,
+    "llm_all": {
+      "calls": 19,
+      "input_tokens": 73878,
+      "output_tokens": 2747,
+      "cost_yuan": "0.1636784",
+      "by_model": {
+        "qwen-max": {
+          "calls": 12,
+          "input": 50968,
+          "output": 2307
+        },
+        "qwen-plus": {
+          "calls": 7,
+          "input": 22910,
+          "output": 440
+        }
+      }
+    },
+    "prom_llm_calls": {
+      "strong/error": 0.0,
+      "standard/error": 0.0,
+      "strong/ok": 5.0,
+      "standard/ok": 0.0,
+      "cheap/ok": 0.0,
+      "cheap/error": 0.0
+    },
+    "prom_tokens": {
+      "standard/output": 0.0,
+      "strong/output": 729.0,
+      "strong/input": 29167.0,
+      "cheap/input": 0.0,
+      "standard/input": 0.0,
+      "cheap/output": 0.0
+    },
+    "prom_cost_yuan": {
+      "standard": 0.0,
+      "cheap": 0.0,
+      "strong": 0.076999
+    },
+    "tool_calls": {
+      "glob/ok": 0.0,
+      "web_search/ok": 0.0,
+      "ls/ok": 3.0,
+      "fetch_url/ok": 0.0,
+      "task/ok": 3.0,
+      "edit_file/ok": 3.0,
+      "write_file/ok": 0.0,
+      "write_todos/ok": 1.0,
+      "read_file/ok": 6.0,
+      "grep/ok": 0.0,
+      "execute/ok": 1.0
+    },
+    "main_state_tokens": {
+      "input": 29167,
+      "output": 729,
+      "attempts_captured": 1
+    },
+    "thread_id": "01a28e05-a4db-7534-9bc1-7eeb47f63d7a",
+    "reply": "✅ 审查通过（模型档位：strong，共 1 轮）\n结论：新增的 validate_coupon 函数及其配套测试符合预期，已合理地实现了功能并进行了充分测试。\n- 问题：validate_coupon 函数在遇到无效输入时可以提供更详细的错误反馈以利于调试。\n- 问题：可以为 validate_coupon 增加更多边界条件的测试用例，比如空字符串或非数字字符作为 value 的情形。\n改动文件：app/pricing.py、tests/test_pricing.py\n已生成 PR 描述与补丁，待人工审批后提交。",
+    "policy": "all-strong"
+  }
+]
