@@ -1,8 +1,8 @@
-"""infra/settings.py —— ShanYangClaw 的配置中枢
+"""infra/settings.py —— DevMate 的配置中枢
 
 - 所有 API Key / Base URL / 连接串统一从这里取，不散落在业务代码里
 - Pydantic Settings 做类型校验，缺失关键项时给清晰报错
-- 字段前缀 SYC_（ShanYangClaw 缩写），避免与系统其他环境变量撞名
+- 字段前缀 SYC_（保留原前缀，兼容已有部署），避免与系统其他环境变量撞名
 - 单例：模块级 _settings 与 get_settings() 返回同一个实例
 """
 from __future__ import annotations
@@ -109,7 +109,7 @@ class Settings(BaseSettings):
     # ===== 可观测 =====
     langsmith_tracing: bool = False
     langsmith_api_key: SecretStr = SecretStr("")
-    langsmith_project: str = "shanyang-claw"
+    langsmith_project: str = "DevMate"
     langsmith_endpoint: str = "https://api.smith.langchain.com"
 
     @property

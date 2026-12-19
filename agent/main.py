@@ -31,7 +31,7 @@ from tools.registry import get_tools
 
 logger = get_logger()
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent  # shanyang-claw/
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 SKILLS_SOURCES = ["/skills/"]
 MEMORY_SOURCES = ["/AGENTS.md"]

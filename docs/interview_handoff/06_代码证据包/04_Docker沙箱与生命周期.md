@@ -34,7 +34,7 @@ A 限 mock 正常路径和命令生成，B 真实容器，C 服务集成。destr
 
 ### `sandbox/docker_sandbox.py` L35–L62
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_sandbox.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_sandbox.py:35)。
+仓库路径：`sandbox/docker_sandbox.py`；[打开源码](../../../sandbox/docker_sandbox.py#L35)。
 
 ```python
 class DockerSandbox(BaseSandbox):
@@ -69,7 +69,7 @@ class DockerSandbox(BaseSandbox):
 
 ### `sandbox/docker_sandbox.py` L65–L91
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_sandbox.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_sandbox.py:65)。
+仓库路径：`sandbox/docker_sandbox.py`；[打开源码](../../../sandbox/docker_sandbox.py#L65)。
 
 ```python
     def upload_files(self, files: list[tuple[str, bytes]]) -> list[FileUploadResponse]:
@@ -103,7 +103,7 @@ class DockerSandbox(BaseSandbox):
 
 ### `sandbox/docker_sandbox.py` L94–L119
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_sandbox.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_sandbox.py:94)。
+仓库路径：`sandbox/docker_sandbox.py`；[打开源码](../../../sandbox/docker_sandbox.py#L94)。
 
 ```python
     def download_files(self, paths: list[str]) -> list[FileDownloadResponse]:
@@ -136,7 +136,7 @@ class DockerSandbox(BaseSandbox):
 
 ### `sandbox/docker_manager.py` L32–L63
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_manager.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_manager.py:32)。
+仓库路径：`sandbox/docker_manager.py`；[打开源码](../../../sandbox/docker_manager.py#L32)。
 
 ```python
 async def create_one_sandbox() -> DockerSandbox:
@@ -175,7 +175,7 @@ async def create_one_sandbox() -> DockerSandbox:
 
 ### `sandbox/docker_manager.py` L79–L95
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_manager.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_manager.py:79)。
+仓库路径：`sandbox/docker_manager.py`；[打开源码](../../../sandbox/docker_manager.py#L79)。
 
 ```python
     for sub in subdirs:
@@ -199,7 +199,7 @@ async def destroy_sandbox(sandbox: DockerSandbox) -> None:
 
 ### `sandbox/pool.py` L19–L50
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/pool.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/pool.py:19)。
+仓库路径：`sandbox/pool.py`；[打开源码](../../../sandbox/pool.py#L19)。
 
 ```python
 class SandboxPool:
@@ -238,7 +238,7 @@ def get_sandbox_pool() -> SandboxPool:
 
 ### `agent/main.py` L186–L202
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/agent/main.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/agent/main.py:186)。
+仓库路径：`agent/main.py`；[打开源码](../../../agent/main.py#L186)。
 
 ```python
 async def build_sandbox_backend():
@@ -262,7 +262,7 @@ async def build_sandbox_backend():
 
 ### `sandbox/docker_manager.py` L109–L130
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_manager.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/sandbox/docker_manager.py:109)。
+仓库路径：`sandbox/docker_manager.py`；[打开源码](../../../sandbox/docker_manager.py#L109)。
 
 ```python
     code, out = await _run([
@@ -291,7 +291,7 @@ async def build_sandbox_backend():
 
 ### `scripts/ch11_test_pool.py` L37–L70
 
-绝对路径：`/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/scripts/ch11_test_pool.py`；[打开源码](/Users/tianqifeng/Projects/shangyangclaw/shanyang-claw/scripts/ch11_test_pool.py:37)。
+仓库路径：`scripts/ch11_test_pool.py`；[打开源码](../../../scripts/ch11_test_pool.py#L37)。
 
 ```python
 async def main():

@@ -80,7 +80,7 @@ async def lifespan(app: FastAPI):
         logger.info("连接池已释放")
 
 
-app = FastAPI(title="ShanYangClaw DevMate API", lifespan=lifespan)
+app = FastAPI(title="DevMate API", lifespan=lifespan)
 app.include_router(issues_router)
 app.include_router(webhook_router)
 app.include_router(chat_router)
@@ -139,7 +139,7 @@ async def readyz(request: Request):
 async def index():
     if WEB_INDEX.is_file():
         return FileResponse(WEB_INDEX)
-    return JSONResponse({"name": "ShanYangClaw DevMate API", "docs": "/docs"})
+    return JSONResponse({"name": app.title, "docs": "/docs"})
 
 
 @app.get("/metrics")                              # 普通路由，避开 app.mount 的 307

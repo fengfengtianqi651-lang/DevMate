@@ -145,7 +145,7 @@ def get_or_create_sandbox_backend(thread_id: str, project_root: Path | None = No
     from daytona import Daytona, DaytonaConfig
     from langchain_daytona import DaytonaSandbox
 
-    # 项目根目录：没显式传就用本文件往上两级（sandbox/ 的上一级，即仓库根 shanyang-claw/）。
+    # 项目根目录：没显式传就用本文件往上两级（sandbox/ 的上一级，即仓库根目录）。
     root = project_root or Path(__file__).resolve().parent.parent
 
     # 创建 Daytona 客户端：

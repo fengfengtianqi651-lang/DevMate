@@ -1,6 +1,7 @@
 """tests/test_api.py —— 网关安全与接口：/issues 鉴权、CORS 白名单、/chat/stream SSE"""
 from __future__ import annotations
 
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -183,3 +184,14 @@ def test_chat_stream_empty_text(monkeypatch):
     resp = client.post("/chat/stream", json={"text": "   "})
     assert resp.status_code == 200
     assert "data: [DONE]" in resp.text
+
+
+def test_devmate_identity(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Web、OpenAPI 和缺少前端文件时的服务信息使用同一项目名。"""
+    import api.app as service
+
+    client = TestClient(service.app)
+    assert client.get("/openapi.json").json()["info"]["title"] == "DevMate API"
+    assert "<title>DevMate</title>" in client.get("/").text
+    monkeypatch.setattr(service, "WEB_INDEX", tmp_path / "missing.html")
+    assert client.get("/").json() == {"name": "DevMate API", "docs": "/docs"}

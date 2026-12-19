@@ -1,7 +1,7 @@
 [project]
-name = "shanyang-claw"
+name = "devmate"
 version = "0.1.0"
-description = "ShanYangClaw —— 开源、可自部署、多模型路由、多渠道接入的开发场景 Agent Claw"
+description = "DevMate · 可自托管的多智能体研发助手"
 requires-python = ">=3.11"
 
 # 版本说明：用 ">=" 下限，uv 自动解析到当前最新可用版本。
@@ -52,9 +52,9 @@ deploy = ["gunicorn>=22.0.0"]
 obs = ["langsmith>=0.3.0", "prometheus-client>=0.20.0", "locust>=2.29.0"]
 
 [tool.uv]
-# ShanYangClaw 是应用项目（不发布到 PyPI），不需要把自己打成包。
+# DevMate 是应用项目（不发布到 PyPI），不需要把自己打成包。
 # 设为非包项目：uv sync 只装依赖、不构建本项目本身。
-# 否则 uv 会尝试用 hatchling 构建本项目，但因没有与项目同名的 shanyang_claw/ 目录而报错。
+# 否则 uv 会尝试用 hatchling 构建本项目，但因没有与项目同名的 devmate/ 目录而报错。
 package = false
 
 [dependency-groups]
