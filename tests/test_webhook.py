@@ -103,6 +103,13 @@ def test_verify_feishu_token_cases():
     assert verify_feishu_token({}, "") is True                       # 未配置则放行
 
 
+def test_verify_feishu_token_non_ascii_does_not_raise():
+    """配置里混入非 ASCII 字符时 compare_digest 不能抛 TypeError（回归）。"""
+    assert verify_feishu_token({"header": {"token": "密钥-abc"}}, "密钥-abc") is True
+    assert verify_feishu_token({"header": {"token": "密钥-abc"}}, "密钥-xyz") is False
+    assert verify_feishu_token({"header": {"token": "abc"}}, "密钥-abc") is False
+
+
 def test_feishu_rejects_bad_token(monkeypatch):
     monkeypatch.setattr(get_settings(), "feishu_verification_token", "secret-tok")
     arq = FakeArq()

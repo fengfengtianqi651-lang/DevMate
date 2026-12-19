@@ -16,9 +16,7 @@
 """
 from __future__ import annotations
 
-import os
 import subprocess
-import tempfile
 
 from deepagents.backends.sandbox import BaseSandbox
 from deepagents.backends.protocol import (
@@ -63,28 +61,25 @@ class DockerSandbox(BaseSandbox):
 
     # ---------- 必须实现 3：上传文件（write_file/edit_file 底层依赖它）----------
     def upload_files(self, files: list[tuple[str, bytes]]) -> list[FileUploadResponse]:
-        """把 [(沙箱内绝对路径, 字节内容), ...] 写进容器。逐个处理，支持部分成功（不抛异常）。"""
+        """把 [(沙箱内绝对路径, 字节内容), ...] 写进容器。逐个处理，支持部分成功（不抛异常）。
+
+        容器根文件系统只读、workdir 是 tmpfs，docker cp 写不进去；
+        改用 `docker exec -i sh -c 'mkdir -p ... && cat > path'` 以容器用户身份写入。
+        """
         results: list[FileUploadResponse] = []
         for path, content in files:
             try:
-                parent = os.path.dirname(path)
-                if parent:
-                    subprocess.run(
-                        ["docker", "exec", self.container_id, "mkdir", "-p", parent],
-                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False,
-                    )
-                with tempfile.NamedTemporaryFile(delete=False) as tmp:
-                    tmp.write(content)
-                    tmp_path = tmp.name
-                cp = subprocess.run(
-                    ["docker", "cp", tmp_path, f"{self.container_id}:{path}"],
-                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                proc = subprocess.run(
+                    [
+                        "docker", "exec", "-i", self.container_id,
+                        "sh", "-c", 'mkdir -p "$(dirname "$1")" && cat > "$1"', "sh", path,
+                    ],
+                    input=content, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 )
-                os.unlink(tmp_path)
-                if cp.returncode == 0:
+                if proc.returncode == 0:
                     results.append(FileUploadResponse(path=path))
                 else:
-                    err = cp.stdout.decode("utf-8", errors="replace") or "upload_failed"
+                    err = proc.stdout.decode("utf-8", errors="replace") or "upload_failed"
                     results.append(FileUploadResponse(path=path, error=err))
             except Exception as e:  # noqa: BLE001 协议要求部分成功,不抛异常
                 results.append(FileUploadResponse(path=path, error=str(e)))
@@ -92,28 +87,23 @@ class DockerSandbox(BaseSandbox):
 
     # ---------- 必须实现 4：下载文件 ----------
     def download_files(self, paths: list[str]) -> list[FileDownloadResponse]:
-        """从容器读出 paths 指定的文件字节。逐个处理，支持部分成功（不抛异常）。"""
+        """从容器读出 paths 指定的文件字节。逐个处理，支持部分成功（不抛异常）。
+
+        workdir 在 tmpfs 上，docker cp 看不到；改用 `docker exec cat path` 取回字节。
+        """
         results: list[FileDownloadResponse] = []
         for path in paths:
-            tmp_path = None
             try:
-                with tempfile.NamedTemporaryFile(delete=False) as tmp:
-                    tmp_path = tmp.name
-                cp = subprocess.run(
-                    ["docker", "cp", f"{self.container_id}:{path}", tmp_path],
-                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                proc = subprocess.run(
+                    ["docker", "exec", self.container_id, "cat", path],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 )
-                if cp.returncode == 0:
-                    with open(tmp_path, "rb") as f:
-                        data = f.read()
-                    results.append(FileDownloadResponse(path=path, content=data))
+                if proc.returncode == 0:
+                    results.append(FileDownloadResponse(path=path, content=proc.stdout))
                 else:
                     results.append(
                         FileDownloadResponse(path=path, content=None, error="file_not_found")
                     )
             except Exception as e:  # noqa: BLE001
                 results.append(FileDownloadResponse(path=path, content=None, error=str(e)))
-            finally:
-                if tmp_path and os.path.exists(tmp_path):
-                    os.unlink(tmp_path)
         return results

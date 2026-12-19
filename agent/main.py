@@ -113,9 +113,12 @@ def _team_system_prompt(workdir: str) -> str:
         f"跑测试 `cd {workdir} && python -m pytest -q`。"
         f"\n❌ 错误（会因权限被拒绝，绝不要这样）：`/test_pricing.py`、`test_pricing.py`、`/app/pricing.py` 这类根路径或相对路径。"
         f"\n如果你不确定某文件在哪，先用 `ls {workdir}` 查看，再用绝对路径操作。"
-        "\n\n你是团队负责人：对复杂 Issue，先用 task() 委派给 planner 规划，"
-        "再依次委派 researcher/coder/tester/reviewer。你只做协调，不亲自写大量代码。"
-        "委派时，把上面的【绝对路径规则】一并转达给子代理。"
+        "\n\n【团队协作规则——必须严格遵守】"
+        "\n你是团队负责人，只做协调，不亲自改代码："
+        "\n- 任何代码或测试改动都必须通过 task() 委派完成，顺序：planner（复杂任务先规划）→ researcher（需要调研时）→ coder（写/改代码）→ tester（写测试并运行 pytest）→ reviewer（审查）；"
+        "\n- 主 Agent 不得亲自调用 write_file / edit_file 修改项目代码，也不得亲自调用 execute 运行测试；"
+        "\n- 结束前必须委派 reviewer 审查改动并拿到其结构化 ReviewResult；没有拿到审查结论前不要结束。"
+        "\n委派时，把上面的【绝对路径规则】一并转达给子代理。"
     )
 
 
@@ -137,12 +140,12 @@ def build_team_agent(
     - base_tier：任务基准档位（infra.router 判定）；None 时子代理走静态角色映射；
     - 主模型档位 = base_tier（None 时 strong）；
     - SerialTaskMiddleware 保证一轮最多委派一个子代理（依赖顺序不靠提示词）；
-    - reviewer 只读由子代理 permissions + 工具白名单在代码层强制；
+    - reviewer 只读由子代理工具白名单在代码层强制（沙箱后端不挂 FilesystemPermission）；
     - mcp_tools：settings.mcp_servers 配置的 MCP 工具（由流水线异步取好后传入）；
     - 密钥（API key）只在主进程里用，绝不传进沙箱。
     """
     tier = base_tier or "strong"
-    subagents = build_subagents(workdir, base_tier=base_tier)
+    subagents = build_subagents(workdir, base_tier=base_tier, backend=backend)
     # 子代理不继承中间件。补挂无状态的审计中间件，让子代理内部的工具调用也出现在日志里。
     # 只挂审计，不挂 CostMeter：CostMeter 有自己的状态字段，子代理结束时会覆盖回主 Agent 的状态。
     for sa in subagents:

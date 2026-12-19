@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     model_tiers: dict[str, str] = {
         "strong": "qwen-max",        # 难任务：规划、写代码、审查
         "standard": "qwen-plus",     # 中等任务：测试
-        "cheap": "qwen-turbo",       # 简单任务：读代码、总结
+        "cheap": "qwen-flash",       # 简单任务：读代码、总结
     }
     role_tiers: dict[str, str] = dict(DEFAULT_ROLE_TIERS)
 

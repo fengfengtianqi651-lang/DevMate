@@ -111,7 +111,7 @@ SANDBOX_ACTIVE = Gauge("sandbox_active", "当前活跃沙箱数")
 TOKEN_PRICE_PER_1K: dict[str, dict[str, Decimal]] = {
     "strong":   {"input": Decimal("0.0024"), "output": Decimal("0.0096")},   # 示例：qwen-max
     "standard": {"input": Decimal("0.0008"), "output": Decimal("0.0020")},   # 示例：qwen-plus
-    "cheap":    {"input": Decimal("0.0003"), "output": Decimal("0.0006")},   # 示例：qwen-turbo
+    "cheap":    {"input": Decimal("0.0003"), "output": Decimal("0.0006")},   # 示例：qwen-flash
 }
 _TOKENS_PER_UNIT = Decimal(1000)
 

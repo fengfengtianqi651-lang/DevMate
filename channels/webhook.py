@@ -32,11 +32,13 @@ def verify_feishu_token(body: dict, expected: str) -> bool:
     """校验飞书回调的 verification token（常量时间比较）。
 
     expected 为空（未配置）时放行并告警——本地开发方便；生产必须配置。
+    按 UTF-8 字节比较：secrets.compare_digest 对含非 ASCII 字符的 str 会抛
+    TypeError，配置里偶尔混入中文时不能因此让回调 500。
     """
     if not expected:
         return True
     token = (body.get("header") or {}).get("token") or body.get("token") or ""
-    return secrets.compare_digest(str(token), expected)
+    return secrets.compare_digest(str(token).encode("utf-8"), expected.encode("utf-8"))
 
 
 async def _dispatch(

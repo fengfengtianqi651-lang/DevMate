@@ -5,12 +5,20 @@
 - system_prompt 写全（子代理不继承主 Agent 的 prompt）；
 - tools 最小化（只给该角色需要的，提升聚焦与安全）；
 - model 按任务难度选：传入 base_tier 时走 tier_for_role 的动态映射；
-- Reviewer 用 response_format 输出结构化结论（可编程消费），并用
-  FilesystemPermission + 工具白名单在代码层强制只读（不靠提示词）。
+- Reviewer 用 response_format 输出结构化结论（可编程消费），并在代码层强制只读（不靠提示词）：
+  工具白名单只暴露 ls/read_file/glob/grep；非沙箱后端再叠加 write deny 的 FilesystemPermission。
+  （deepagents 0.7.35 的 FilesystemPermission 尚不支持 SandboxBackendProtocol，
+  在沙箱后端上会直接抛 NotImplementedError，所以沙箱场景以工具白名单为硬闸。）
 """
 from __future__ import annotations
 
-from deepagents.middleware.filesystem import FilesystemMiddleware, FilesystemPermission
+from typing import Any
+
+from deepagents.middleware.filesystem import (
+    FilesystemMiddleware,
+    FilesystemPermission,
+    supports_execution,
+)
 
 from infra.llm_router import get_model_for_role
 from subagents.schemas import ReviewResult
@@ -23,8 +31,32 @@ REVIEWER_READONLY_PERMS = [
 REVIEWER_READONLY_TOOLS = ["ls", "read_file", "glob", "grep"]
 
 
-def build_subagents(workdir: str = "/home/agent", base_tier: str | None = None) -> list[dict]:
+def _reviewer_middleware(backend: Any = None) -> FilesystemMiddleware:
+    """构造 reviewer 的只读文件中间件，并绑定到传入的沙箱后端。
+
+    - 后端支持命令执行（SandboxBackendProtocol，如 DockerSandbox/DaytonaSandbox）：
+      deepagents 0.7.35 不允许在带 execute 的后端上挂 FilesystemPermission，
+      此时只靠工具白名单强制只读（不暴露 write_file/edit_file/delete/execute）。
+    - 后端不支持执行（如测试里的 StateBackend/FilesystemBackend，或未传 backend）：
+      再叠加 write deny 的 FilesystemPermission 作为第二道闸。
+    """
+    use_perms = backend is None or not supports_execution(backend)
+    return FilesystemMiddleware(
+        backend=backend,
+        tools=list(REVIEWER_READONLY_TOOLS),
+        permissions=REVIEWER_READONLY_PERMS if use_perms else None,
+    )
+
+
+def build_subagents(
+    workdir: str = "/home/agent",
+    base_tier: str | None = None,
+    backend: Any = None,
+) -> list[dict]:
     """返回五个子代理的 dict 定义列表，供 create_deep_agent(subagents=...) 使用。
+
+    backend：沙箱后端（来自 SandboxBundle）。reviewer 的自定义 FilesystemMiddleware
+    必须绑定同一个后端，否则默认落回 StateBackend，读不到沙箱里的代码。
 
     workdir：沙箱工作目录（项目 seed 在它下面）。因为子代理【不继承】主 Agent 的
     system_prompt，所以会读写文件的子代理（coder/tester/researcher）必须各自写清
@@ -96,14 +128,9 @@ def build_subagents(workdir: str = "/home/agent", base_tier: str | None = None) 
             f"只读代码（用 `{workdir}/` 开头的绝对路径 read_file/grep），不要修改任何文件。"
         ),
         "tools": [],  # 不挂自定义工具
-        # 代码层只读：只暴露读类文件工具（隐藏 write_file/edit_file/execute），并 deny 写操作
-        "middleware": [
-            FilesystemMiddleware(
-                tools=list(REVIEWER_READONLY_TOOLS),
-                permissions=REVIEWER_READONLY_PERMS,
-            ),
-        ],
-        "permissions": REVIEWER_READONLY_PERMS,
+        # 代码层只读：只暴露读类文件工具（隐藏 write_file/edit_file/delete/execute）；
+        # 沙箱后端上不再传 spec 级 permissions（deepagents 0.7.35 不支持），详见 _reviewer_middleware
+        "middleware": [_reviewer_middleware(backend)],
         "response_format": ReviewResult,  # ← 结构化输出：parent 收到 JSON，可用代码判断 approved
         "model": get_model_for_role("reviewer", base_tier),
     }
