@@ -49,6 +49,7 @@ class SuiteReport:
     results: list[CaseResult] = field(default_factory=list)
     category_means: dict[str, float] = field(default_factory=dict)
     category_stds: dict[str, float] = field(default_factory=dict)
+    category_counts: dict[str, int] = field(default_factory=dict)
     overall: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
@@ -57,6 +58,7 @@ class SuiteReport:
             "overall": self.overall,
             "categories": self.category_means,
             "category_stds": self.category_stds,
+            "category_counts": self.category_counts,
             "cases": {r.id: r.score for r in self.results},
         }
 
@@ -80,9 +82,14 @@ def aggregate(results: list[CaseResult]) -> SuiteReport:
     stds = {
         c: round(statistics.pstdev(v) if len(v) > 1 else 0.0, 4) for c, v in by_cat.items()
     }
+    counts = {c: len(v) for c, v in by_cat.items()}
     overall = round(sum(r.score for r in results) / len(results), 4) if results else 0.0
     return SuiteReport(
-        results=list(results), category_means=means, category_stds=stds, overall=overall
+        results=list(results),
+        category_means=means,
+        category_stds=stds,
+        category_counts=counts,
+        overall=overall,
     )
 
 
@@ -225,8 +232,9 @@ def _print_report(report: SuiteReport) -> None:
         print(f"  [{r.id:10s}] {r.score * 10:.1f}/10  {r.detail[:60]}")
     print("\n=== 分维度均值 ===")
     for cat, mean in sorted(report.category_means.items()):
-        print(f"  {cat:8s}: {mean:.3f}  (±{report.category_stds.get(cat, 0.0):.3f})")
-    print(f"\n总体均值：{report.overall:.3f}")
+        n = report.category_counts.get(cat, 0)
+        print(f"  {cat:8s}: {mean:.3f}  (±{report.category_stds.get(cat, 0.0):.3f}, n={n})")
+    print(f"\n总体均值：{report.overall:.3f}（共 {len(report.results)} 条）")
 
 
 async def _cmd_run(args: argparse.Namespace) -> int:

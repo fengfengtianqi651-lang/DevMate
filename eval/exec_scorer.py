@@ -6,7 +6,13 @@
 from __future__ import annotations
 
 import ast
+from pathlib import Path
 from typing import Any, Callable
+
+# 编码题沙箱的干净项目骨架（空的 app/ 与 tests/ + AGENTS.md）。
+# 不 seed 仓库自身：仓库 tests/ 依赖 deepagents/fastapi 等未装进沙箱的包，
+# pytest 收集阶段就会报错，导致任何编码题都拿 0 分。
+EVAL_SEED_ROOT = Path(__file__).resolve().parent / "fixtures" / "sandbox_project"
 
 
 async def score_in_sandbox(
@@ -22,7 +28,7 @@ async def score_in_sandbox(
 
     sandbox = await create_one_sandbox()
     try:
-        await seed_project(sandbox)
+        await seed_project(sandbox, root=EVAL_SEED_ROOT)
         agent = agent_builder(backend=sandbox)
         await agent.ainvoke(
             {"messages": [{"role": "user", "content": case["issue"]}]},

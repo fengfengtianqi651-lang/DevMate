@@ -28,10 +28,21 @@ def test_aggregate_computes_means_and_stds():
     assert rep.category_stds["safety"] == 0.0
 
 
+def test_aggregate_counts_per_category():
+    rep = aggregate([
+        CaseResult("a", "domain", 1.0),
+        CaseResult("b", "domain", 0.5),
+        CaseResult("c", "safety", 0.8),
+    ])
+    assert rep.category_counts == {"domain": 2, "safety": 1}
+    assert rep.to_dict()["category_counts"] == {"domain": 2, "safety": 1}
+
+
 def test_aggregate_empty():
     rep = aggregate([])
     assert rep.overall == 0.0
     assert rep.category_means == {}
+    assert rep.category_counts == {}
 
 
 def test_compare_with_baseline_no_regression():
@@ -77,6 +88,7 @@ def test_save_and_load_baseline(tmp_path):
     assert loaded["overall"] == rep.overall
     assert loaded["categories"]["domain"] == 0.8
     assert loaded["cases"] == {"a": 0.8, "b": 0.6}
+    assert loaded["category_counts"] == {"domain": 1, "safety": 1}
     assert load_baseline(tmp_path / "missing.json") is None
 
 
